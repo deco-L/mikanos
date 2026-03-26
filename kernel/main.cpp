@@ -9,6 +9,9 @@
 
 #include "frame_buffer_config.hpp"
 
+void operator delete(void* obj, std::size_t size) noexcept {
+  operator delete(obj);
+}
 // #@@range_begin(font_a)
 const uint8_t kFontA[16] = {
   0b00000000, //
