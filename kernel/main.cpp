@@ -15,6 +15,9 @@
 #include "console.hpp"
 // #@@range_end(includes)
 
+void operator delete(void* obj, std::size_t size) noexcept {
+  operator delete(obj);
+}
 void* operator new(size_t size, void* buf) {
   return buf;
 }
