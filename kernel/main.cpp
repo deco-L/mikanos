@@ -39,6 +39,10 @@
 #include "syscall.hpp"
 #include "uefi.hpp"
 
+void operator delete(void* obj) noexcept {
+}
+
+
 __attribute__((format(printf, 1, 2))) int printk(const char* format, ...) {
   va_list ap;
   int result;
