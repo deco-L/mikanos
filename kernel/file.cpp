@@ -2,6 +2,7 @@
 
 #include <cstdio>
 #include <vector>
+#include <cstdarg>
 
 size_t PrintToFD(FileDescriptor& fd, const char* format, ...) {
   constexpr int BUFFER_SIZE = 128;
