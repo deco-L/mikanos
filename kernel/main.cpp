@@ -36,6 +36,8 @@ PixelWriter* pixel_writer;
 char console_buf[sizeof(Console)];
 Console* console;
 
+void operator delete(void* obj) noexcept {
+}
 int printk(const char* format, ...) {
   va_list ap;
   int result;
