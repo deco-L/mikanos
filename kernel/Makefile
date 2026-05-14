@@ -8,11 +8,14 @@ OBJS = main.o graphics.o mouse.o font.o hankaku.o newlib_support.o console.o \
        usb/classdriver/mouse.o
 DEPENDS = $(join $(dir $(OBJS)),$(addprefix .,$(notdir $(OBJS:.o=.d))))
 
-CPPFLAGS += -I.
+DEVENV_DIR = /home/deco/Program/mikan_os/mikanos-build/devenv/x86_64-elf
+
+CPPFLAGS += -I. -I$(DEVENV_DIR)/include/c++/v1 -I$(DEVENV_DIR)/include
 CFLAGS   += -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone
 CXXFLAGS += -O2 -Wall -g --target=x86_64-elf -ffreestanding -mno-red-zone \
             -fno-exceptions -fno-rtti -std=c++17
-LDFLAGS  += --entry KernelMain -z norelro --image-base 0x100000 --static
+LDFLAGS  += --entry KernelMain -z norelro --image-base 0x100000 --static \
+            -L$(DEVENV_DIR)/lib
 
 
 .PHONY: all
