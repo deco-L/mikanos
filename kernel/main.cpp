@@ -10,6 +10,7 @@
 
 #include <numeric>
 #include <vector>
+#include <cstdarg>
 
 #include "frame_buffer_config.hpp"
 #include "memory_map.hpp"

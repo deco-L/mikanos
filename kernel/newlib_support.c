@@ -26,3 +26,32 @@ int kill(int pid, int sig) {
   errno = EINVAL;
   return -1;
 }
+int close(int fd) {
+  errno = EBADF;
+  return -1;
+}
+
+int lseek(int fd, int offset, int whence) {
+  errno = EBADF;
+  return -1;
+}
+
+int read(int fd, void* buf, int count) {
+  errno = EBADF;
+  return -1;
+}
+
+int write(int fd, const void* buf, int count) {
+  errno = EBADF;
+  return -1;
+}
+
+int fstat(int fd, void* st) {
+  errno = EBADF;
+  return -1;
+}
+
+int isatty(int fd) {
+  errno = EBADF;
+  return 0;
+}
